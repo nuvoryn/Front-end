@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ background: "#051F20" }}>
-      <Nav compact actionButton={{ label: "Nuvoryn OS", href: "#qualify" }} />
+      <Nav compact actionButton={{ label: "Nuvoryn OS", href: "/product" }} />
       <HeroSection />
       <About />
       <HowItWorks />

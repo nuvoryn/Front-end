@@ -15,6 +15,7 @@ type NavProps = {
 
 const links = [
   { label: "Home", href: "/#home" },
+  { label: "Product", href: "/product" },
   { label: "About", href: "/#about" },
   { label: "Features", href: "/#features" },
   { label: "Pricing", href: "/#pricing" },
@@ -45,6 +46,8 @@ export function Nav({ actionButton, compact = false }: NavProps) {
       setOpen(false);
     }
   };
+
+  const isExternalHref = (href: string) => /^https?:\/\//.test(href);
 
   return (
     <motion.header
@@ -80,6 +83,8 @@ export function Nav({ actionButton, compact = false }: NavProps) {
             <div className="flex items-center border-l border-white/10 pl-10">
               <Link
                 to={actionButton.href}
+                target={isExternalHref(actionButton.href) ? "_blank" : undefined}
+                rel={isExternalHref(actionButton.href) ? "noreferrer" : undefined}
                 className="text-base font-medium text-white border border-white/80 rounded hover:bg-white/5 transition-colors px-6 py-2"
               >
                 {actionButton.label}
@@ -112,8 +117,8 @@ export function Nav({ actionButton, compact = false }: NavProps) {
                 </a>
               ))}
               <div className="flex flex-col gap-2 pt-4 border-t border-[rgba(218,241,222,0.08)]">
-                <button className="btn-ghost rounded-full px-5 py-2.5 text-sm font-medium w-full">Login</button>
-                <button className="btn-primary rounded-full px-5 py-2.5 text-sm font-semibold w-full">Sign Up</button>
+                <Link to="/product" className="btn-ghost rounded-full px-5 py-2.5 text-sm font-medium w-full text-center">Learn more</Link>
+                <Link to="/product" className="btn-primary rounded-full px-5 py-2.5 text-sm font-semibold w-full text-center">Launch product</Link>
               </div>
             </div>
           </motion.div>

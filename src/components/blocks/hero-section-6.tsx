@@ -110,11 +110,11 @@ export function HeroSection() {
                           Everything you need to build, deploy, and govern smart systems inside your organization, from prompt to production.
                       </motion.p>
                       <motion.a 
-                          href="#explore" 
+                          href="/product" 
                           className="inline-flex items-center gap-2 text-lg font-bold tracking-widest text-[#A3E635] transition-colors hover:text-[#b6f040] group" 
                           variants={itemVariants}
                       >
-                          JOIN US TO EXPLORE
+                          VIEW THE PRODUCT
                           <span className="inline-block transition-transform duration-300 group-hover:translate-x-2">→</span>
                       </motion.a>
                   </motion.main>
