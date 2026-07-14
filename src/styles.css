@@ -1,0 +1,124 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Noto Sans", system-ui, sans-serif;
+  --font-display: "Google Sans", "Noto Sans", sans-serif;
+  --font-sub: "Lato", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-ring: var(--primary);
+
+  --color-hero: #051F20;
+  --color-about: #0B2B26;
+  --color-how: #163832;
+  --color-features: #051F20;
+  --color-pricing: #0B2B26;
+  --color-testimonials: #163832;
+  --color-contact: #051F20;
+  --color-footer: #041615;
+
+  --radius-lg: 1rem;
+  --radius-md: 0.75rem;
+  --radius-sm: 0.5rem;
+}
+
+:root {
+  --background: #051F20;
+  --foreground: #FFFFFF;
+  --primary: #8EB69B;
+  --primary-foreground: #051F20;
+  --secondary: #DAF1DE;
+  --muted: #0B2B26;
+  --muted-foreground: rgba(255, 255, 255, 0.65);
+  --card: #235347;
+  --border: rgba(218, 241, 222, 0.08);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-hero);
+    color: #D9E5DD;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+  }
+  .font-sub {
+    font-family: var(--font-sub);
+  }
+}
+
+@utility glass-card {
+  background: linear-gradient(135deg, rgba(35, 83, 71, 0.6), rgba(11, 43, 38, 0.6));
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(218, 241, 222, 0.08);
+}
+
+@utility btn-primary {
+  background-color: #8EB69B;
+  color: #051F20;
+  transition: all 0.3s ease;
+  &:hover {
+    box-shadow: 0 0 32px rgba(142, 182, 155, 0.5);
+    transform: translateY(-2px);
+  }
+}
+
+@utility btn-ghost {
+  background: transparent;
+  color: #DAF1DE;
+  border: 1px solid #8EB69B;
+  transition: all 0.3s ease;
+  &:hover {
+    background: rgba(142, 182, 155, 0.1);
+  }
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, #FFFFFF 0%, #DAF1DE 50%, #8EB69B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-primary {
+  box-shadow: 0 0 80px rgba(142, 182, 155, 0.25);
+}
+
+/* ── Marquee animations ── */
+@theme inline {
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+
+@keyframes marquee-vertical {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100% - var(--gap))); }
+}
